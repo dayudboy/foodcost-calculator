@@ -237,6 +237,33 @@ function App() {
           </div>
         )}
       </div>
+      <div className="mt-16 bg-gradient-to-r from-gray-50 to-white py-8">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <div className="text-gray-600">
+            <p className="text-sm mb-2">© 2024 Food Cost Calculator</p>
+            <p className="text-xs">
+              Crafted by{" "}
+              <a
+                href="https://instagram.com/DAYUD__"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+              >
+                Yudha Aryanto
+              </a>
+              {" • "}
+              <a
+                href="https://instagram.com/DAYUD__"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-pink-600 hover:text-pink-800 transition-colors"
+              >
+                @DAYUD__
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
