@@ -50,8 +50,8 @@ export default function MenuManager({
   // Tambah Sub Proses Baru
   const tambahSubProses = () => {
     const subProsesBaru = {
-      id: Date.now(),
-      nama: `Proses ${subProsesList.length + 1}`,
+      id: Date.now() + Math.random(),
+      nama: "",
       bahan: [],
     };
     setSubProsesList([...subProsesList, subProsesBaru]);
@@ -69,13 +69,8 @@ export default function MenuManager({
     }
   };
 
-  // 🔧 EDIT NAMA SUB PROSES YANG SUDAH DIPERBAIKI
+  // EDIT NAMA SUB PROSES
   const editNamaSubProses = (id, namaBaru) => {
-    // Prevent empty names
-    if (!namaBaru.trim()) {
-      namaBaru = `Proses ${id}`;
-    }
-
     setSubProsesList(
       subProsesList.map((proses) =>
         proses.id === id ? { ...proses, nama: namaBaru } : proses
@@ -99,7 +94,6 @@ export default function MenuManager({
                     ...bahan,
                     quantity: 0,
                     satuan: "gram",
-                    // Pastikan satuanBeli ada untuk perhitungan
                     satuanBeli: bahan.satuanBeli || "kg",
                   },
                 ],
@@ -108,14 +102,13 @@ export default function MenuManager({
         )
       );
     }
-    // Reset dropdown
     const selectElement = document.getElementById(
       `select-bahan-${subProsesId}`
     );
     if (selectElement) selectElement.value = "";
   };
 
-  // 🔧 UPDATE QUANTITY YANG LEBIH AMAN
+  // UPDATE QUANTITY YANG LEBIH AMAN
   const updateQuantityBahan = (subProsesId, bahanId, quantity, satuan) => {
     const quantityNumber = parseFloat(quantity) || 0;
 
@@ -128,7 +121,7 @@ export default function MenuManager({
                 b.id === bahanId
                   ? {
                       ...b,
-                      quantity: quantityNumber >= 0 ? quantityNumber : 0, // Prevent negative
+                      quantity: quantityNumber >= 0 ? quantityNumber : 0,
                       satuan: satuan || b.satuan,
                     }
                   : b
@@ -362,14 +355,14 @@ export default function MenuManager({
 
         const ws = XLSX.utils.aoa_to_sheet(excelData);
 
-        // 🔧 COLUMN WIDTHS YANG LEBIH BESAR
+        // COLUMN WIDTHS YANG LEBIH BESAR
         ws["!cols"] = [
-          { wch: 30 }, // Sub Proses
-          { wch: 35 }, // Bahan Baku
-          { wch: 15 }, // Quantity
-          { wch: 12 }, // Satuan
-          { wch: 25 }, // Harga Satuan
-          { wch: 20 }, // Sub Total
+          { wch: 30 },
+          { wch: 35 },
+          { wch: 15 },
+          { wch: 12 },
+          { wch: 25 },
+          { wch: 20 },
         ];
 
         XLSX.utils.book_append_sheet(wb, ws, "Food Cost Analysis");
@@ -474,20 +467,14 @@ export default function MenuManager({
         {subProsesList.map((subProses) => (
           <div key={subProses.id} className="border rounded-lg p-4 mb-4">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4">
-              {/* 🔧 INPUT NAMA YANG SUDAH DIPERBAIKI */}
               <input
                 type="text"
                 value={subProses.nama}
                 onChange={(e) =>
                   editNamaSubProses(subProses.id, e.target.value)
                 }
-                onBlur={(e) => {
-                  if (!e.target.value.trim()) {
-                    editNamaSubProses(subProses.id, `Proses ${subProses.id}`);
-                  }
-                }}
                 className="text-lg font-semibold border-b border-gray-300 focus:outline-none focus:border-green-500 px-2 py-1 flex-1 min-w-0"
-                placeholder="Nama Sub Proses"
+                placeholder="Masukkan nama proses..."
               />
               <div className="flex space-x-2 self-end sm:self-auto">
                 <button
@@ -556,7 +543,6 @@ export default function MenuManager({
                           <div className="flex-1">
                             <p className="font-medium">{bahan.nama}</p>
                             <div className="flex items-center space-x-2 mt-2">
-                              {/* 🔧 INPUT QUANTITY YANG LEBIH AMAN */}
                               <input
                                 type="number"
                                 value={bahan.quantity}
@@ -597,7 +583,6 @@ export default function MenuManager({
                                 ))}
                               </select>
                             </div>
-                            {/* 🔧 DEBUG INFO */}
                             <p className="text-xs text-gray-500 mt-1">
                               Harga: Rp {bahan.harga.toLocaleString()}/
                               {bahan.satuanBeli || "kg"} • Sub Total: Rp{" "}
